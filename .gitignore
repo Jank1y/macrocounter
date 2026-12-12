@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Podpisni ključi
+*.jks
+*.keystore
+
+# Firebase (konfiguracija projekta, ni v repozitoriju)
+app/google-services.json
+
+# Operacijski sistem
+.DS_Store
+Thumbs.db
