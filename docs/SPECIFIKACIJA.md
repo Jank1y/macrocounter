@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Člani** | Jan Tavčar Kukanja, Sašo Simčič |
-| **Repozitorij** | ‹dodajte povezavo na GitHub repozitorij› |
+| **Repozitorij** | https://github.com/Jank1y/macrocounter |
 | **Platforma in orodja** | Android (Java), Android Studio; Firebase Authentication in Cloud Firestore; CameraX in ML Kit Barcode Scanning |
 | **Različica dokumenta** | 0.1, 2026-12-12 |
 
