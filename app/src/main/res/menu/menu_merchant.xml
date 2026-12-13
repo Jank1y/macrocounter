@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ID-ji se ujemajo z ID-ji ciljev v nav_merchant.xml. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/offerFragment"
+        android:icon="@drawable/ic_store"
+        android:title="@string/nav_offer" />
+    <item
+        android:id="@+id/merchantOrdersFragment"
+        android:icon="@drawable/ic_orders"
+        android:title="@string/nav_orders" />
+    <item
+        android:id="@+id/merchantProfileFragment"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile" />
+</menu>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigacijski graf za vlogo »trgovec«. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_merchant"
+    app:startDestination="@id/offerFragment">
+
+    <fragment
+        android:id="@+id/offerFragment"
+        android:name="si.fri.macrocounter.ui.merchant.OfferFragment"
+        android:label="@string/title_offer">
+        <action
+            android:id="@+id/action_offer_to_offerEdit"
+            app:destination="@id/offerEditFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/offerEditFragment"
+        android:name="si.fri.macrocounter.ui.merchant.OfferEditFragment"
+        android:label="@string/title_offer_edit">
+        <argument
+            android:name="offerId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_offerEdit_to_scanner"
+            app:destination="@id/scannerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scannerFragment"
+        android:name="si.fri.macrocounter.ui.scanner.ScannerFragment"
+        android:label="@string/title_scanner">
+        <argument
+            android:name="returnBarcode"
+            android:defaultValue="true"
+            app:argType="boolean" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/merchantOrdersFragment"
+        android:name="si.fri.macrocounter.ui.merchant.MerchantOrdersFragment"
+        android:label="@string/title_merchant_orders" />
+
+    <fragment
+        android:id="@+id/merchantProfileFragment"
+        android:name="si.fri.macrocounter.ui.merchant.MerchantProfileFragment"
+        android:label="@string/title_profile" />
+
+</navigation>

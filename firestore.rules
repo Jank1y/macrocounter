@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// Pravila dostopa po razdelku 6 specifikacije (tabela »Dostop«).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Vloga iz users/{uid}. getAfter vidi tudi dokument, ki se piše v istem paketu (registracija trgovca).
+    function isMerchantAfter(uid) {
+      return getAfter(/databases/$(database)/documents/users/$(uid)).data.vloga == 'trgovec';
+    }
+
+    // Dovoljeni prehodi trgovca (razdelek 8.4).
+    function merchantTransition(before, after, nacin) {
+      return (before == 'novo' && (after == 'potrjeno' || after == 'zavrnjeno'))
+        || (before == 'potrjeno' && after == 'pripravljeno')
+        || (before == 'pripravljeno' && after == 'prevzeto' && nacin == 'prevzem')
+        || (before == 'pripravljeno' && after == 'dostavljeno' && nacin == 'dostava');
+    }
+
+    // users/{uid} in podzbirke izdelki, vnosi, seznam: samo lastnik.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.vloga in ['uporabnik', 'trgovec'];
+      allow update: if isOwner(uid)
+        && request.resource.data.vloga == resource.data.vloga;
+      allow delete: if isOwner(uid);
+
+      match /izdelki/{crtnaKoda} {
+        allow read, write: if isOwner(uid);
+      }
+      match /vnosi/{vnosId} {
+        allow read, write: if isOwner(uid);
+      }
+      match /seznam/{crtnaKoda} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // trgovine/{trgovecUid} in ponudba: bere vsak prijavljeni, piše samo lastnik z vlogo trgovec.
+    match /trgovine/{trgovecUid} {
+      allow read: if signedIn();
+      allow write: if isOwner(trgovecUid) && isMerchantAfter(trgovecUid);
+
+      match /ponudba/{ponudbaId} {
+        allow read: if signedIn();
+        allow write: if isOwner(trgovecUid) && isMerchantAfter(trgovecUid);
+      }
+    }
+
+    // narocila/{id}
+    match /narocila/{narociloId} {
+      allow read: if signedIn()
+        && (resource.data.uporabnikUid == request.auth.uid
+            || resource.data.trgovecUid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.uporabnikUid == request.auth.uid
+        && request.resource.data.status == 'novo';
+
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'posodobljeno'])
+        && (
+          (resource.data.trgovecUid == request.auth.uid
+            && merchantTransition(resource.data.status, request.resource.data.status, resource.data.nacin))
+          || (resource.data.uporabnikUid == request.auth.uid
+            && resource.data.status == 'novo'
+            && request.resource.data.status == 'preklicano')
+        );
+
+      allow delete: if false;
+    }
+  }
+}

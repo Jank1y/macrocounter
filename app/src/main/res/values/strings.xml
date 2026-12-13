@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MacroCounter</string>
+
+    <!-- Splošno -->
+    <string name="no_connection">Ni povezave</string>
+    <string name="cd_navigate_up">Nazaj</string>
+    <string name="action_save">Shrani</string>
+    <string name="action_cancel">Prekliči</string>
+    <string name="action_delete">Izbriši</string>
+    <string name="action_confirm">Potrdi</string>
+    <string name="action_scan">Skeniraj</string>
+    <string name="action_logout">Odjava</string>
+    <string name="err_required">Obvezno polje</string>
+    <string name="err_number">Vnesite število</string>
+    <string name="err_unknown">Prišlo je do napake, poskusite znova</string>
+    <string name="err_network">Ni povezave z internetom</string>
+    <string name="err_permission">Nimate dovoljenja za to dejanje</string>
+    <string name="err_exhausted">Strežnik je trenutno preobremenjen, poskusite pozneje</string>
+
+    <!-- Naslovi zaslonov in navigacija -->
+    <string name="title_login">Prijava</string>
+    <string name="title_register">Registracija</string>
+    <string name="title_home">Domov</string>
+    <string name="title_scanner">Skener</string>
+    <string name="title_new_product">Nov izdelek</string>
+    <string name="title_add_entry">Dodaj zaužito</string>
+    <string name="title_list">Seznam</string>
+    <string name="title_order">Naročilo</string>
+    <string name="title_my_orders">Moja naročila</string>
+    <string name="title_profile">Profil</string>
+    <string name="title_offer">Ponudba</string>
+    <string name="title_offer_edit">Izdelek v ponudbi</string>
+    <string name="title_merchant_orders">Naročila</string>
+    <string name="nav_home">Domov</string>
+    <string name="nav_list">Seznam</string>
+    <string name="nav_orders">Naročila</string>
+    <string name="nav_profile">Profil</string>
+    <string name="nav_offer">Ponudba</string>
+
+    <!-- US-01: prijava in registracija -->
+    <string name="label_email">E-naslov</string>
+    <string name="label_password">Geslo</string>
+    <string name="label_name">Ime</string>
+    <string name="label_role">Vloga</string>
+    <string name="role_user">Uporabnik</string>
+    <string name="role_merchant">Trgovec</string>
+    <string name="label_shop_name">Naziv trgovine</string>
+    <string name="label_shop_address">Naslov</string>
+    <string name="label_methods">Način</string>
+    <string name="method_pickup">prevzem</string>
+    <string name="method_delivery">dostava</string>
+    <string name="action_login">Prijava</string>
+    <string name="action_go_register">Registracija</string>
+    <string name="action_create_account">Ustvari račun</string>
+    <string name="err_password_short">Geslo mora imeti vsaj %1$d znakov</string>
+    <string name="err_wrong_credentials">Napačen e-naslov ali geslo</string>
+    <string name="err_email_taken">Račun s tem e-naslovom že obstaja</string>
+    <string name="err_email_invalid">Vnesite veljaven e-naslov</string>
+    <string name="err_method_required">Izberite vsaj en način</string>
+
+    <!-- US-02: profil -->
+    <string name="label_weight">Teža (kg)</string>
+    <string name="label_height">Višina (cm)</string>
+    <string name="label_age">Starost (leta)</string>
+    <string name="label_sex">Spol</string>
+    <string name="sex_m">m</string>
+    <string name="sex_z">ž</string>
+    <string name="label_activity">Aktivnost</string>
+    <string name="activity_low">nizka</string>
+    <string name="activity_moderate">zmerna</string>
+    <string name="activity_high">visoka</string>
+    <string name="label_goal">Cilj</string>
+    <string name="goal_lose">hujšanje</string>
+    <string name="goal_maintain">vzdrževanje</string>
+    <string name="goal_gain">pridobivanje</string>
+    <string name="err_weight_range">Teža mora biti med %1$d in %2$d kg</string>
+    <string name="err_height_range">Višina mora biti med %1$d in %2$d cm</string>
+    <string name="err_age_range">Starost mora biti med %1$d in %2$d let</string>
+    <string name="err_profile_choices">Izberite spol, aktivnost in cilj</string>
+    <string name="daily_goal_title">Dnevni cilj</string>
+    <string name="goal_kcal">%1$d kcal</string>
+    <string name="goal_protein">Beljakovine: %1$d g</string>
+    <string name="goal_carbs">Ogljikovi hidrati: %1$d g</string>
+    <string name="goal_fat">Maščobe: %1$d g</string>
+    <string name="warn_min_kcal">Cilj je zvišan na najmanj %1$d kcal</string>
+    <string name="profile_saved">Profil je shranjen</string>
+    <string name="profile_name">Ime: %1$s</string>
+    <string name="profile_email">E-naslov: %1$s</string>
+    <string name="profile_shop">Trgovina: %1$s</string>
+    <string name="profile_address">Naslov: %1$s</string>
+    <string name="profile_methods">Način: %1$s</string>
+
+    <!-- US-05: domov -->
+    <string name="remaining_kcal">Preostanek: %1$d kcal</string>
+    <string name="surplus_kcal">Presežek: %1$d kcal</string>
+    <string name="consumed_of_goal">Zaužito: %1$d / %2$d kcal</string>
+    <string name="consumed_kcal">Zaužito: %1$d kcal</string>
+    <string name="goal_not_set">Dnevni cilj še ni nastavljen. Izpolnite profil.</string>
+    <string name="macro_protein">Beljakovine</string>
+    <string name="macro_carbs">Ogljikovi hidrati</string>
+    <string name="macro_fat">Maščobe</string>
+    <string name="macro_progress">%1$s / %2$d g</string>
+    <string name="macro_amount">%1$s g</string>
+    <string name="today_entries">Današnji vnosi</string>
+    <string name="no_entries">Ni vnosov</string>
+    <string name="entry_title">%1$s, %2$s %3$s</string>
+    <string name="entry_kcal">%1$s kcal</string>
+    <string name="delete_entry_title">Izbrišem vnos?</string>
+
+    <!-- US-03: skener in izdelek -->
+    <string name="camera_needed">Za skeniranje potrebujemo kamero</string>
+    <string name="scanner_hint">Usmerite kamero v črtno kodo</string>
+    <string name="cd_camera_preview">Predogled kamere</string>
+    <string name="label_manual_barcode">Vnesi črtno kodo ročno</string>
+    <string name="err_barcode_invalid">Črtna koda ni veljavna</string>
+    <string name="label_barcode">Črtna koda</string>
+    <string name="label_product_name">Ime</string>
+    <string name="label_kcal100">Energija (kcal na 100 g ali 100 ml)</string>
+    <string name="label_protein100">Beljakovine (g na 100 g ali 100 ml)</string>
+    <string name="label_carbs100">Ogljikovi hidrati (g na 100 g ali 100 ml)</string>
+    <string name="label_fat100">Maščobe (g na 100 g ali 100 ml)</string>
+    <string name="label_unit">Enota</string>
+    <string name="unit_g">g</string>
+    <string name="unit_ml">ml</string>
+    <string name="action_save_product">Shrani izdelek</string>
+    <string name="action_edit_product">Uredi izdelek</string>
+    <string name="err_name_length">Ime mora imeti od 1 do %1$d znakov</string>
+    <string name="err_kcal_range">Energija mora biti med %1$d in %2$d kcal</string>
+    <string name="err_macro_sum">Vsota makrohranil ne sme presegati 100 g na 100 g izdelka</string>
+    <string name="err_negative">Vrednost ne sme biti negativna</string>
+
+    <!-- US-05: dodaj zaužito -->
+    <string name="per100_values">Na 100 %1$s: %2$s kcal, beljakovine %3$s g, OH %4$s g, maščobe %5$s g</string>
+    <string name="label_quantity">Količina (%1$s)</string>
+    <string name="preview_values">%1$s kcal · beljakovine %2$s g · OH %3$s g · maščobe %4$s g</string>
+    <string name="action_add_to_diary">Dodaj v dnevnik</string>
+    <string name="err_quantity_range">Količina mora biti med %1$d in %2$d</string>
+
+    <!-- US-07: nakupovalni seznam -->
+    <string name="action_add_product">Dodaj izdelek</string>
+    <string name="action_order">Naročilo</string>
+    <string name="list_empty">Seznam je prazen</string>
+    <string name="first_scan">Najprej skenirajte kakšen izdelek</string>
+    <string name="choose_product">Izberite izdelek</string>
+    <string name="label_pieces">Število kosov</string>
+    <string name="err_pieces_range">Število kosov mora biti med %1$d in %2$d</string>
+    <string name="list_item">%1$s, %2$s</string>
+    <plurals name="pieces">
+        <item quantity="one">%d kos</item>
+        <item quantity="two">%d kosa</item>
+        <item quantity="few">%d kosi</item>
+        <item quantity="other">%d kosov</item>
+    </plurals>
+
+    <!-- US-08: naročilo -->
+    <string name="label_shop_select">Trgovec</string>
+    <string name="label_method">Način</string>
+    <string name="label_date">Termin</string>
+    <string name="label_delivery_address">Naslov dostave</string>
+    <string name="action_submit_order">Oddaj naročilo</string>
+    <string name="order_total">Skupaj: %1$s</string>
+    <string name="label_not_in_offer">ni v ponudbi</string>
+    <string name="label_only_n">Na voljo samo %1$d</string>
+    <string name="no_matching_items">Trgovec nima nobenega izdelka z vašega seznama</string>
+    <string name="err_address_required">Vnesite naslov dostave</string>
+    <string name="err_offline_order">Naročila ni mogoče oddati brez povezave</string>
+    <string name="err_offer_changed">Ponudba se je spremenila</string>
+    <string name="order_line_price">%1$s × %2$s = %3$s</string>
+    <string name="no_shops">Ni trgovcev</string>
+    <string name="order_submitted">Naročilo oddano</string>
+
+    <!-- Moja naročila in naročila trgovca -->
+    <string name="orders_empty">Ni naročil</string>
+    <string name="order_status">Status: %1$s</string>
+    <string name="order_term">Termin: %1$s</string>
+    <string name="order_method">Način: %1$s</string>
+    <string name="order_customer">Kupec: %1$s</string>
+    <string name="order_address">Naslov dostave: %1$s</string>
+    <string name="order_item">%1$s, %2$s × %3$s</string>
+    <string name="status_novo">Novo</string>
+    <string name="status_potrjeno">Potrjeno</string>
+    <string name="status_pripravljeno">Pripravljeno</string>
+    <string name="status_prevzeto">Prevzeto</string>
+    <string name="status_dostavljeno">Dostavljeno</string>
+    <string name="status_zavrnjeno">Zavrnjeno</string>
+    <string name="status_preklicano">Preklicano</string>
+    <string name="filter_all">Vsa</string>
+    <string name="action_confirm_order">Potrdi</string>
+    <string name="action_reject">Zavrni</string>
+    <string name="action_ready">Pripravljeno</string>
+    <string name="action_picked_up">Prevzeto</string>
+    <string name="action_delivered">Dostavljeno</string>
+    <string name="err_stock_insufficient">Zaloga ni dovolj za %1$s (%2$d od %3$d)</string>
+
+    <!-- US-09: ponudba trgovca -->
+    <string name="offer_empty">Ponudba je prazna</string>
+    <string name="offer_price_stock">%1$s · zaloga %2$d</string>
+    <string name="offer_inactive">Neaktivno</string>
+    <string name="label_offer_name">Naziv</string>
+    <string name="label_price">Cena (€)</string>
+    <string name="label_stock">Zaloga (kosi)</string>
+    <string name="label_active">Aktivna v ponudbi</string>
+    <string name="err_price_positive">Cena mora biti večja od 0 €</string>
+    <string name="err_stock_negative">Zaloga ne sme biti negativna</string>
+    <string name="err_duplicate_barcode">Izdelek s to črtno kodo je že v ponudbi</string>
+    <string name="cd_scan_barcode">Skeniraj črtno kodo</string>
+    <string name="cd_add_offer">Dodaj izdelek v ponudbo</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Temna paleta. -->
+<resources>
+    <color name="md_primary">#8CD889</color>
+    <color name="md_on_primary">#00390A</color>
+    <color name="md_primary_container">#0F5216</color>
+    <color name="md_on_primary_container">#B7F1B0</color>
+    <color name="md_secondary">#B9CCB4</color>
+    <color name="md_on_secondary">#253423</color>
+    <color name="md_secondary_container">#3B4B38</color>
+    <color name="md_on_secondary_container">#D5E8CF</color>
+    <color name="md_tertiary">#A0CFD4</color>
+    <color name="md_on_tertiary">#00363B</color>
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+    <color name="md_background">#1A1C19</color>
+    <color name="md_on_background">#E2E3DD</color>
+    <color name="md_surface">#1A1C19</color>
+    <color name="md_on_surface">#E2E3DD</color>
+    <color name="md_surface_variant">#424940</color>
+    <color name="md_on_surface_variant">#C2C9BD</color>
+    <color name="md_outline">#8C9388</color>
+</resources>

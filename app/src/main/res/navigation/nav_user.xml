@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigacijski graf za vlogo »uporabnik«. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_user"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="si.fri.macrocounter.ui.home.HomeFragment"
+        android:label="@string/title_home">
+        <action
+            android:id="@+id/action_home_to_scanner"
+            app:destination="@id/scannerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scannerFragment"
+        android:name="si.fri.macrocounter.ui.scanner.ScannerFragment"
+        android:label="@string/title_scanner">
+        <argument
+            android:name="returnBarcode"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_scanner_to_addEntry"
+            app:destination="@id/addEntryFragment"
+            app:popUpTo="@id/homeFragment" />
+        <action
+            android:id="@+id/action_scanner_to_productForm"
+            app:destination="@id/productFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/productFormFragment"
+        android:name="si.fri.macrocounter.ui.product.ProductFormFragment"
+        android:label="@string/title_new_product">
+        <argument
+            android:name="barcode"
+            app:argType="string" />
+        <argument
+            android:name="edit"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_productForm_to_addEntry"
+            app:destination="@id/addEntryFragment"
+            app:popUpTo="@id/homeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addEntryFragment"
+        android:name="si.fri.macrocounter.ui.entry.AddEntryFragment"
+        android:label="@string/title_add_entry">
+        <argument
+            android:name="barcode"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_addEntry_to_productForm"
+            app:destination="@id/productFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/shoppingListFragment"
+        android:name="si.fri.macrocounter.ui.list.ShoppingListFragment"
+        android:label="@string/title_list">
+        <action
+            android:id="@+id/action_list_to_order"
+            app:destination="@id/orderFragment" />
+        <action
+            android:id="@+id/action_list_to_scanner"
+            app:destination="@id/scannerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderFragment"
+        android:name="si.fri.macrocounter.ui.order.OrderFragment"
+        android:label="@string/title_order">
+        <action
+            android:id="@+id/action_order_to_myOrders"
+            app:destination="@id/myOrdersFragment"
+            app:popUpTo="@id/homeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/myOrdersFragment"
+        android:name="si.fri.macrocounter.ui.myorders.MyOrdersFragment"
+        android:label="@string/title_my_orders" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="si.fri.macrocounter.ui.profile.ProfileFragment"
+        android:label="@string/title_profile" />
+
+</navigation>

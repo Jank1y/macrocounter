@@ -1,0 +1,29 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "vnosi",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "datum", "order": "ASCENDING" },
+        { "fieldPath": "cas", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "narocila",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "trgovecUid", "order": "ASCENDING" },
+        { "fieldPath": "ustvarjeno", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "narocila",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "uporabnikUid", "order": "ASCENDING" },
+        { "fieldPath": "ustvarjeno", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
