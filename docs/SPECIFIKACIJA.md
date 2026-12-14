@@ -5,7 +5,7 @@
 | **Člani** | Jan Tavčar Kukanja, Sašo Simčič |
 | **Repozitorij** | https://github.com/Jank1y/macrocounter |
 | **Platforma in orodja** | Android (Java), Android Studio; Firebase Authentication in Cloud Firestore; CameraX in ML Kit Barcode Scanning |
-| **Različica dokumenta** | 0.1, 2026-12-12 |
+| **Različica dokumenta** | 0.2, 2026-12-14 |
 
 ---
 
@@ -83,6 +83,8 @@ Aplikacija pokriva dva poslovna procesa: naročanje pri trgovcu s statusi naroč
 | US-12 | Naročnina Premium | Should |
 | US-13 | Brisanje računa | Should |
 | US-14 | E-poštno obvestilo o statusu naročila | Could |
+
+**Stanje implementacije (različica 0.2):** implementirane so vse zgodbe Must in US-04. US-11 je implementirana delno: zaslon »Moja naročila« prikazuje naročila in statuse, preklic in sprotno osveževanje pa nista implementirana. US-06, US-12, US-13 in US-14 niso implementirane in ostajajo kot načrt za naslednjo različico. Zasloni »Zgodovina« in »Naročnina« v razdelku 4 so zato označeni kot neimplementirani. Stanje po zgodbah je v razdelku 9.
 
 ### US-01: Registracija in prijava
 
@@ -520,7 +522,7 @@ flowchart LR
 
 ### 4.2 Zasloni
 
-Zaslone uporabnika povezuje spodnja navigacijska vrstica (Domov, Zgodovina, Seznam, Naročila, Profil), zaslone trgovca pa vrstica z zavihki Ponudba, Naročila in Profil.
+Zaslone uporabnika povezuje spodnja navigacijska vrstica (v implementirani različici: Domov, Seznam, Naročila, Profil; zavihek Zgodovina je predviden z US-06), zaslone trgovca pa vrstica z zavihki Ponudba, Naročila in Profil.
 
 #### Prijava in registracija
 
@@ -532,7 +534,7 @@ Uporabnik se prijavi ali ustvari račun. Pri registraciji izbere vlogo, trgovec 
 
 ![Profil](img/02-profil.png)
 
-Vnos teže, višine, starosti, spola, aktivnosti in cilja z izračunanim dnevnim ciljem. Z zaslona vodita poti na naročnino in izbris računa. **Pokriva:** US-02, US-13
+Vnos teže, višine, starosti, spola, aktivnosti in cilja z izračunanim dnevnim ciljem ter gumb »Odjava«. Poti na naročnino in izbris računa sta predvideni z US-12 in US-13 in v implementirani različici še ne obstajata. **Pokriva:** US-02, US-13
 
 #### Domov
 
@@ -558,7 +560,7 @@ Prikaže se samo ob prvem skeniranju neznane kode. Obrazec z imenom in hranilnim
 
 Vnos količine z živim predogledom kalorij in makrohranil. Od tu je mogoče urediti izdelek. **Pokriva:** US-03, US-05
 
-#### Zgodovina
+#### Zgodovina (ni implementirano)
 
 ![Zgodovina](img/07-zgodovina.png)
 
@@ -582,7 +584,7 @@ Izbira trgovca, pregled postavk, ki jih trgovec ima v ponudbi, izbira načina in
 
 Seznam naročil s statusom, ki se osvežuje sam. Pri statusu »Novo« je na voljo preklic. **Pokriva:** US-11
 
-#### Naročnina
+#### Naročnina (ni implementirano)
 
 ![Naročnina](img/11-narocnina.png)
 
@@ -1085,20 +1087,20 @@ Izračun uporablja Mifflin–St Jeorjevo enačbo za bazalno presnovo.
 
 | Zgodba | Prioriteta | Zasloni | Preverjanje | Stanje |
 |---|---|---|---|---|
-| US-01 | Must | Prijava in registracija | ročni test po scenarijih, demonstracija na zagovoru | načrtovano |
-| US-02 | Must | Profil | avtomatski test JUnit (primera iz 8.5), ročni test | načrtovano |
-| US-03 | Must | Skener, Nov izdelek, Dodaj zaužito | ročni test na fizični napravi, JUnit za validacijo | načrtovano |
-| US-04 | Should | Skener | ročni test (zavrnitev dovoljenja), JUnit za kontrolno številko | načrtovano |
-| US-05 | Must | Domov, Dodaj zaužito | avtomatski test JUnit za izračun vnosa, ročni test | načrtovano |
-| US-06 | Should | Zgodovina | ročni test z računoma brezplačna in premium | načrtovano |
-| US-07 | Must | Seznam | ročni test po scenarijih | načrtovano |
-| US-08 | Must | Seznam, Naročilo | JUnit za algoritem 8.6, ročni test z dvema računoma | načrtovano |
-| US-09 | Must | Trgovec: Ponudba | ročni test po scenarijih | načrtovano |
-| US-10 | Must | Trgovec: Naročila | ročni test z dvema računoma, demonstracija na zagovoru | načrtovano |
-| US-11 | Should | Moja naročila | ročni test z dvema napravama (čas posodobitve do 5 s) | načrtovano |
-| US-12 | Should | Naročnina, Zgodovina | ročni test s karticama 4242 in 4000 | načrtovano |
-| US-13 | Should | Profil | ročni test in pregled zbirk v konzoli Firebase | načrtovano |
-| US-14 | Could | (brez zaslona) | ročni test po namestitvi razširitve | načrtovano |
+| US-01 | Must | Prijava in registracija | ročni test po scenarijih, demonstracija na zagovoru | implementirano |
+| US-02 | Must | Profil | avtomatski test JUnit (primera iz 8.5), ročni test | implementirano |
+| US-03 | Must | Skener, Nov izdelek, Dodaj zaužito | ročni test na fizični napravi, JUnit za validacijo | implementirano |
+| US-04 | Should | Skener | ročni test (zavrnitev dovoljenja), JUnit za kontrolno številko | implementirano |
+| US-05 | Must | Domov, Dodaj zaužito | avtomatski test JUnit za izračun vnosa, ročni test | implementirano |
+| US-06 | Should | Zgodovina | ročni test z računoma brezplačna in premium | ni implementirano |
+| US-07 | Must | Seznam | ročni test po scenarijih | implementirano |
+| US-08 | Must | Seznam, Naročilo | JUnit za algoritem 8.6, ročni test z dvema računoma | implementirano |
+| US-09 | Must | Trgovec: Ponudba | ročni test po scenarijih | implementirano |
+| US-10 | Must | Trgovec: Naročila | ročni test z dvema računoma, demonstracija na zagovoru | implementirano |
+| US-11 | Should | Moja naročila | ročni test z dvema napravama (čas posodobitve do 5 s) | delno implementirano (seznam brez preklica in brez sprotnega osveževanja) |
+| US-12 | Should | Naročnina, Zgodovina | ročni test s karticama 4242 in 4000 | ni implementirano |
+| US-13 | Should | Profil | ročni test in pregled zbirk v konzoli Firebase | ni implementirano |
+| US-14 | Could | (brez zaslona) | ročni test po namestitvi razširitve | ni implementirano |
 
 ---
 
@@ -1107,3 +1109,4 @@ Izračun uporablja Mifflin–St Jeorjevo enačbo za bazalno presnovo.
 | Različica | Datum | Spremembe |
 |---|---|---|
 | 0.1 | 2026-12-12 | Prva različica |
+| 0.2 | 2026-12-14 | Stanje implementacije po zgodbah (razdelek 9), opomba o neimplementiranih zgodbah in zaslonih |
