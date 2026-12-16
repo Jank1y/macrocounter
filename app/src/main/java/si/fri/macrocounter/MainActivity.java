@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity implements RoleNavigator {
 
     private static final Set<Integer> TOP_LEVEL_DESTINATIONS = new HashSet<>(Arrays.asList(
             R.id.loginFragment,
-            R.id.homeFragment, R.id.shoppingListFragment, R.id.myOrdersFragment, R.id.profileFragment,
+            R.id.homeFragment, R.id.historyFragment, R.id.shoppingListFragment, R.id.myOrdersFragment, R.id.profileFragment,
             R.id.offerFragment, R.id.merchantOrdersFragment, R.id.merchantProfileFragment));
 
     private ActivityMainBinding binding;

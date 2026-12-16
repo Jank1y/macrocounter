@@ -28,6 +28,7 @@ public class ProfileViewModel extends ViewModel {
     private final MutableLiveData<Event<UserProfile>> loadedProfile = new MutableLiveData<>();
     private final MutableLiveData<DailyGoal> dailyGoal = new MutableLiveData<>();
     private final MutableLiveData<Event<Message>> message = new MutableLiveData<>();
+    private final MutableLiveData<Event<Boolean>> accountDeleted = new MutableLiveData<>();
     private boolean loadStarted;
 
     public LiveData<Boolean> getLoading() {
@@ -45,6 +46,35 @@ public class ProfileViewModel extends ViewModel {
 
     public LiveData<Event<Message>> getMessage() {
         return message;
+    }
+
+    /** Sproži se, ko je račun izbrisan in je treba odpreti prijavo (US-13). */
+    public LiveData<Event<Boolean>> getAccountDeleted() {
+        return accountDeleted;
+    }
+
+    /** Izbris računa po ponovni potrditvi z geslom (US-13). */
+    public void deleteAccount(String password) {
+        if (password == null || password.isEmpty()) {
+            message.setValue(new Event<>(new Message(R.string.err_wrong_password)));
+            return;
+        }
+        loading.setValue(true);
+        repository.deleteAccount(password, new Callback<Void>() {
+            @Override
+            public void onSuccess(Void value) {
+                loading.setValue(false);
+                accountDeleted.setValue(new Event<>(Boolean.TRUE));
+            }
+
+            @Override
+            public void onError(AppError error) {
+                loading.setValue(false);
+                message.setValue(new Event<>(error == AppError.WRONG_CREDENTIALS
+                        ? new Message(R.string.err_wrong_password)
+                        : Message.of(error)));
+            }
+        });
     }
 
     public void load() {

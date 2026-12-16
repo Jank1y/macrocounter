@@ -1,14 +1,22 @@
 package si.fri.macrocounter.data;
 
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.WriteBatch;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import si.fri.macrocounter.data.model.Registration;
@@ -18,6 +26,9 @@ import si.fri.macrocounter.domain.Role;
 
 /** Firebase Authentication in dokument {@code users/{uid}}; ob registraciji trgovca še {@code trgovine/{uid}}. */
 public class UserRepository {
+
+    /** Ime kupca v naročilih po izbrisu računa (US-13). */
+    public static final String ANONYMOUS_NAME = "Izbrisan uporabnik";
 
     private final FirebaseAuth auth = FirebaseAuth.getInstance();
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -159,6 +170,70 @@ public class UserRepository {
         ref.set(data, SetOptions.merge())
                 .addOnFailureListener(e -> callback.onError(ErrorMapper.map(e)));
         callback.onSuccess(null);
+    }
+
+    /**
+     * Izbris računa (US-13). Najprej ponovno preveri geslo; če je napačno, se ne izbriše nič.
+     * Nato v naročilih zamenja ime kupca z »Izbrisan uporabnik« in izbriše naslov dostave,
+     * izbriše izdelke, vnose, nakupovalni seznam in profil ter na koncu račun v Firebase Authentication.
+     */
+    public void deleteAccount(String password, Callback<Void> callback) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            callback.onError(AppError.NOT_FOUND);
+            return;
+        }
+        String uid = user.getUid();
+        AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), password);
+        user.reauthenticate(credential)
+                .addOnSuccessListener(v -> deleteData(user, uid, callback))
+                .addOnFailureListener(e -> callback.onError(ErrorMapper.map(e)));
+    }
+
+    private void deleteData(FirebaseUser user, String uid, Callback<Void> callback) {
+        DocumentReference userRef = db.collection(Fields.USERS).document(uid);
+        Task<QuerySnapshot> orders = db.collection(Fields.ORDERS)
+                .whereEqualTo(Fields.USER_UID, uid).get();
+        Task<QuerySnapshot> products = userRef.collection(Fields.PRODUCTS).get();
+        Task<QuerySnapshot> entries = userRef.collection(Fields.ENTRIES).get();
+        Task<QuerySnapshot> list = userRef.collection(Fields.LIST).get();
+
+        Tasks.whenAllSuccess(orders, products, entries, list)
+                .onSuccessTask(results -> {
+                    List<WriteBatch> batches = new ArrayList<>();
+                    int[] count = {0};
+                    WriteBatch[] current = {db.batch()};
+                    batches.add(current[0]);
+                    Runnable next = () -> {
+                        if (++count[0] >= 400) {
+                            current[0] = db.batch();
+                            batches.add(current[0]);
+                            count[0] = 0;
+                        }
+                    };
+                    for (com.google.firebase.firestore.DocumentSnapshot s : orders.getResult().getDocuments()) {
+                        current[0].update(s.getReference(),
+                                Fields.CUSTOMER_NAME, ANONYMOUS_NAME,
+                                Fields.DELIVERY_ADDRESS, FieldValue.delete(),
+                                Fields.UPDATED, FieldValue.serverTimestamp());
+                        next.run();
+                    }
+                    for (Task<QuerySnapshot> t : java.util.Arrays.asList(products, entries, list)) {
+                        for (com.google.firebase.firestore.DocumentSnapshot s : t.getResult().getDocuments()) {
+                            current[0].delete(s.getReference());
+                            next.run();
+                        }
+                    }
+                    current[0].delete(userRef);
+                    List<Task<Void>> commits = new ArrayList<>();
+                    for (WriteBatch b : batches) {
+                        commits.add(b.commit());
+                    }
+                    return Tasks.whenAll(commits);
+                })
+                .onSuccessTask(v -> user.delete())
+                .addOnSuccessListener(v -> callback.onSuccess(null))
+                .addOnFailureListener(e -> callback.onError(ErrorMapper.map(e)));
     }
 
     private DocumentReference userDoc() {

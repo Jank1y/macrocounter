@@ -32,6 +32,8 @@ public final class Fields {
     public static final String GOAL_CARBS = "ciljOh";
     public static final String SUBSCRIPTION = "narocnina";
     public static final String SUBSCRIPTION_FREE = "brezplacna";
+    public static final String SUBSCRIPTION_PREMIUM = "premium";
+    public static final String SUBSCRIPTION_UNTIL = "narocninaDo";
 
     // izdelki
     public static final String BARCODE = "crtnaKoda";

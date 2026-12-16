@@ -32,6 +32,11 @@ public class OrderAdapter extends ListAdapter<Order, OrderAdapter.ViewHolder> {
         void onAction(Order order, OrderStatus target);
     }
 
+    /** Uporabnik zahteva preklic svojega naročila (US-11). */
+    public interface CancelListener {
+        void onCancel(Order order);
+    }
+
     private static final DiffUtil.ItemCallback<Order> DIFF = new DiffUtil.ItemCallback<Order>() {
         @Override
         public boolean areItemsTheSame(@NonNull Order a, @NonNull Order b) {
@@ -47,6 +52,8 @@ public class OrderAdapter extends ListAdapter<Order, OrderAdapter.ViewHolder> {
     private final boolean merchantView;
     @Nullable
     private final ActionListener listener;
+    @Nullable
+    private CancelListener cancelListener;
 
     /**
      * @param merchantView {@code true} za trgovca (naslov kartice je kupec), sicer trgovina
@@ -56,6 +63,11 @@ public class OrderAdapter extends ListAdapter<Order, OrderAdapter.ViewHolder> {
         super(DIFF);
         this.merchantView = merchantView;
         this.listener = listener;
+    }
+
+    /** Vklopi uporabnikov preklic naročila (gumb za »novo«, opomba za »potrjeno«). */
+    public void setCancelListener(@Nullable CancelListener cancelListener) {
+        this.cancelListener = cancelListener;
     }
 
     @NonNull
@@ -101,6 +113,12 @@ public class OrderAdapter extends ListAdapter<Order, OrderAdapter.ViewHolder> {
             b.finishButton.setText(R.string.action_delivered);
             bindAction(b.finishButton, order, OrderStatus.DOSTAVLJENO, targets);
         }
+
+        boolean userView = !merchantView && cancelListener != null;
+        boolean cancellable = userView && status == OrderStatus.NOVO;
+        b.cancelOrderButton.setVisibility(cancellable ? View.VISIBLE : View.GONE);
+        b.cancelOrderButton.setOnClickListener(cancellable ? v -> cancelListener.onCancel(order) : null);
+        b.lockNote.setVisibility(userView && status == OrderStatus.POTRJENO ? View.VISIBLE : View.GONE);
     }
 
     private void bindAction(View button, Order order, OrderStatus target, List<OrderStatus> allowed) {

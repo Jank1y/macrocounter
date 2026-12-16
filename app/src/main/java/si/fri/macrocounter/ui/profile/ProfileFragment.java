@@ -9,6 +9,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.EnumSet;
 
@@ -64,9 +68,30 @@ public class ProfileFragment extends Fragment {
         binding.goalGroup.addOnButtonCheckedListener((g, id, checked) -> preview());
 
         binding.saveButton.setOnClickListener(v -> save());
+        binding.subscriptionButton.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(R.id.action_profile_to_subscription));
+        binding.deleteAccountButton.setOnClickListener(v -> confirmDeleteAccount());
+        viewModel.getAccountDeleted().observe(getViewLifecycleOwner(), event -> {
+            if (event != null && event.consume() != null) {
+                ((RoleNavigator) requireActivity()).signOut();
+            }
+        });
         binding.logoutButton.setOnClickListener(v -> ((RoleNavigator) requireActivity()).signOut());
 
         viewModel.load();
+    }
+
+    private void confirmDeleteAccount() {
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_delete_account, null);
+        TextInputEditText passwordInput = dialogView.findViewById(R.id.password_input);
+        new MaterialAlertDialogBuilder(requireContext())
+                .setMessage(R.string.delete_account_message)
+                .setView(dialogView)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_delete, (d, w) ->
+                        viewModel.deleteAccount(passwordInput.getText() == null
+                                ? "" : passwordInput.getText().toString()))
+                .show();
     }
 
     private void fill(UserProfile p) {

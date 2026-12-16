@@ -90,6 +90,24 @@
     <fragment
         android:id="@+id/profileFragment"
         android:name="si.fri.macrocounter.ui.profile.ProfileFragment"
-        android:label="@string/title_profile" />
+        android:label="@string/title_profile">
+        <action
+            android:id="@+id/action_profile_to_subscription"
+            app:destination="@id/subscriptionFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="si.fri.macrocounter.ui.history.HistoryFragment"
+        android:label="@string/title_history">
+        <action
+            android:id="@+id/action_history_to_subscription"
+            app:destination="@id/subscriptionFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/subscriptionFragment"
+        android:name="si.fri.macrocounter.ui.subscription.SubscriptionFragment"
+        android:label="@string/title_subscription" />
 
 </navigation>

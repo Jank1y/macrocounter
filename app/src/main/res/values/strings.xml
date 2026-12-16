@@ -206,4 +206,46 @@
     <string name="err_duplicate_barcode">Izdelek s to črtno kodo je že v ponudbi</string>
     <string name="cd_scan_barcode">Skeniraj črtno kodo</string>
     <string name="cd_add_offer">Dodaj izdelek v ponudbo</string>
+
+    <!-- Naročnina Premium (US-12) -->
+    <string name="title_subscription">Naročnina</string>
+    <string name="sub_status_free">Brezplačna različica</string>
+    <string name="sub_status_premium">Premium do %1$s</string>
+    <string name="sub_benefits">Premium odpre zgodovino, starejšo od 7 dni, in graf napredka.</string>
+    <string name="sub_plan_month">Mesečna, 2,99 €</string>
+    <string name="sub_plan_year">Letna, 24,99 €</string>
+    <string name="sub_card_hint">Številka kartice</string>
+    <string name="sub_test_hint">Testna kartica: 4242 4242 4242 4242 (uspešno plačilo), 4000 0000 0000 0002 (zavrnjeno). Številka se ne shrani in denar se ne prenese.</string>
+    <string name="action_pay">Plačaj</string>
+    <string name="action_open_subscription">Naročnina</string>
+    <string name="action_cancel_subscription">Prekliči naročnino</string>
+    <string name="err_card_invalid">Številka kartice ni veljavna</string>
+    <string name="err_payment_declined">Plačilo je bilo zavrnjeno</string>
+    <string name="sub_activated">Naročnina Premium je aktivna</string>
+    <string name="sub_cancelled">Naročnina je preklicana</string>
+
+    <!-- Zgodovina (US-06) -->
+    <string name="title_history">Zgodovina</string>
+    <string name="nav_history">Zgodovina</string>
+    <string name="period_7">7 dni</string>
+    <string name="period_30">30 dni</string>
+    <string name="history_chart_title">Zaužite kalorije na dan</string>
+    <string name="history_goal_legend">Črta: dnevni cilj %1$d kcal</string>
+    <string name="history_no_entries">Ni vnosov</string>
+    <string name="history_day_kcal">%1$s kcal</string>
+    <string name="history_day_macros">Beljakovine %1$s g · OH %2$s g · Maščobe %3$s g</string>
+    <string name="history_upsell">Starejša zgodovina je na voljo v različici Premium</string>
+
+    <!-- Preklic naročila (US-11) -->
+    <string name="action_cancel_order">Prekliči naročilo</string>
+    <string name="order_cancel_confirm">Želite preklicati naročilo?</string>
+    <string name="order_cancel_locked">Naročilo je že potrjeno, preklic ni mogoč</string>
+    <string name="action_no">Ne</string>
+    <string name="action_yes">Da</string>
+
+    <!-- Izbris računa (US-13) -->
+    <string name="action_delete_account">Izbriši račun</string>
+    <string name="delete_account_message">Izbrisani bodo profil, izdelki, vnosi, nakupovalni seznam in račun. Za potrditev vnesite geslo.</string>
+    <string name="err_wrong_password">Napačno geslo</string>
+    <string name="account_deleted">Račun je izbrisan</string>
 </resources>

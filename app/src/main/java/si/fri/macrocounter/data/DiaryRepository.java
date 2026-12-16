@@ -47,6 +47,29 @@ public class DiaryRepository {
     }
 
     /**
+     * Vnosi od datuma {@code fromDate} (vključno) naprej, za zaslon »Zgodovina« (US-06).
+     * Območje in razvrstitev po istem polju ne zahtevata sestavljenega indeksa.
+     */
+    public void loadSince(String fromDate, Callback<List<DiaryEntry>> callback) {
+        CollectionReference col = entries();
+        if (col == null) {
+            callback.onError(AppError.NOT_FOUND);
+            return;
+        }
+        col.whereGreaterThanOrEqualTo(Fields.DATE, fromDate)
+                .orderBy(Fields.DATE)
+                .get()
+                .addOnSuccessListener(query -> {
+                    List<DiaryEntry> list = new ArrayList<>();
+                    for (DocumentSnapshot s : query.getDocuments()) {
+                        list.add(Snapshots.entry(s));
+                    }
+                    callback.onSuccess(list);
+                })
+                .addOnFailureListener(e -> callback.onError(ErrorMapper.map(e)));
+    }
+
+    /**
      * Doda vnos. Brez povezave zapis počaka v predpomnilniku in se sinhronizira ob povezavi (NFR-09),
      * zato se {@code onSuccess} pokliče takoj.
      */

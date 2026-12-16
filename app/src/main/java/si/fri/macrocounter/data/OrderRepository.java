@@ -182,6 +182,38 @@ public class OrderRepository {
                 .addOnFailureListener(e -> callback.onError(ErrorMapper.map(e)));
     }
 
+    /** Naročila prijavljenega uporabnika s sprotnim osveževanjem statusa (US-11). */
+    public ListenerHandle observeMyOrders(Callback<List<Order>> callback) {
+        String uid = currentUid();
+        if (uid == null) {
+            callback.onError(AppError.NOT_FOUND);
+            return () -> { };
+        }
+        ListenerRegistration reg = db.collection(Fields.ORDERS)
+                .whereEqualTo(Fields.USER_UID, uid)
+                .orderBy(Fields.CREATED, Query.Direction.DESCENDING)
+                .addSnapshotListener((query, e) -> {
+                    if (e != null) {
+                        callback.onError(ErrorMapper.map(e));
+                        return;
+                    }
+                    callback.onSuccess(query == null ? new ArrayList<Order>() : toOrders(query.getDocuments()));
+                });
+        return reg::remove;
+    }
+
+    /**
+     * Uporabnik prekliče naročilo v statusu »novo« (US-11). Pravila Firestora dovolijo samo ta prehod;
+     * če je trgovec naročilo medtem potrdil, zapis zavrnejo in se sporoči napaka dovoljenja.
+     */
+    public void cancelOrder(String orderId, Callback<Void> callback) {
+        db.collection(Fields.ORDERS).document(orderId)
+                .update(Fields.STATUS, OrderStatus.PREKLICANO.getCode(),
+                        Fields.UPDATED, FieldValue.serverTimestamp())
+                .addOnSuccessListener(v -> callback.onSuccess(null))
+                .addOnFailureListener(e -> callback.onError(ErrorMapper.map(e)));
+    }
+
     // ---------- Obdelava naročil trgovca (US-10, razdelek 8.3) ----------
 
     public ListenerHandle observeMerchantOrders(Callback<List<Order>> callback) {

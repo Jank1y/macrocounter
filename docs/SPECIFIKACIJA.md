@@ -5,7 +5,7 @@
 | **Člani** | Jan Tavčar Kukanja, Sašo Simčič |
 | **Repozitorij** | https://github.com/Jank1y/macrocounter |
 | **Platforma in orodja** | Android (Java), Android Studio; Firebase Authentication in Cloud Firestore; CameraX in ML Kit Barcode Scanning |
-| **Različica dokumenta** | 0.2, 2026-12-14 |
+| **Različica dokumenta** | 0.3, 2026-12-16 |
 
 ---
 
@@ -84,7 +84,7 @@ Aplikacija pokriva dva poslovna procesa: naročanje pri trgovcu s statusi naroč
 | US-13 | Brisanje računa | Should |
 | US-14 | E-poštno obvestilo o statusu naročila | Could |
 
-**Stanje implementacije (različica 0.2):** implementirane so vse zgodbe Must in US-04. US-11 je implementirana delno: zaslon »Moja naročila« prikazuje naročila in statuse, preklic in sprotno osveževanje pa nista implementirana. US-06, US-12, US-13 in US-14 niso implementirane in ostajajo kot načrt za naslednjo različico. Zasloni »Zgodovina« in »Naročnina« v razdelku 4 so zato označeni kot neimplementirani. Stanje po zgodbah je v razdelku 9.
+**Stanje implementacije (različica 0.3):** implementirane so vse zgodbe Must ter US-04, US-06, US-11, US-12 in US-13. US-14 (e-poštno obvestilo) ni implementirana: zahteva razširitev Firebase in načrt Blaze, zato ostaja načrt za naslednjo različico. Stanje po zgodbah je v razdelku 9.
 
 ### US-01: Registracija in prijava
 
@@ -522,7 +522,7 @@ flowchart LR
 
 ### 4.2 Zasloni
 
-Zaslone uporabnika povezuje spodnja navigacijska vrstica (v implementirani različici: Domov, Seznam, Naročila, Profil; zavihek Zgodovina je predviden z US-06), zaslone trgovca pa vrstica z zavihki Ponudba, Naročila in Profil.
+Zaslone uporabnika povezuje spodnja navigacijska vrstica (Domov, Zgodovina, Seznam, Naročila, Profil), zaslone trgovca pa vrstica z zavihki Ponudba, Naročila in Profil.
 
 #### Prijava in registracija
 
@@ -534,7 +534,7 @@ Uporabnik se prijavi ali ustvari račun. Pri registraciji izbere vlogo, trgovec 
 
 ![Profil](img/02-profil.png)
 
-Vnos teže, višine, starosti, spola, aktivnosti in cilja z izračunanim dnevnim ciljem ter gumb »Odjava«. Poti na naročnino in izbris računa sta predvideni z US-12 in US-13 in v implementirani različici še ne obstajata. **Pokriva:** US-02, US-13
+Vnos teže, višine, starosti, spola, aktivnosti in cilja z izračunanim dnevnim ciljem ter gumb »Odjava«. Gumb »Naročnina« odpre zaslon z naročnino, gumb »Izbriši račun« pa pogovor za potrditev z geslom. **Pokriva:** US-02, US-12, US-13
 
 #### Domov
 
@@ -560,7 +560,7 @@ Prikaže se samo ob prvem skeniranju neznane kode. Obrazec z imenom in hranilnim
 
 Vnos količine z živim predogledom kalorij in makrohranil. Od tu je mogoče urediti izdelek. **Pokriva:** US-03, US-05
 
-#### Zgodovina (ni implementirano)
+#### Zgodovina
 
 ![Zgodovina](img/07-zgodovina.png)
 
@@ -584,7 +584,7 @@ Izbira trgovca, pregled postavk, ki jih trgovec ima v ponudbi, izbira načina in
 
 Seznam naročil s statusom, ki se osvežuje sam. Pri statusu »Novo« je na voljo preklic. **Pokriva:** US-11
 
-#### Naročnina (ni implementirano)
+#### Naročnina
 
 ![Naročnina](img/11-narocnina.png)
 
@@ -631,7 +631,7 @@ flowchart LR
 
 ### 5.3 Plasti aplikacije
 
-Koda je razdeljena po Googlovem priporočilu: uporabniški vmesnik, ViewModel, repozitorij, viri podatkov. Zasloni so Fragmenti v eni Activity z AndroidX Navigation, postavitve so v XML z ViewBinding in komponentami Material Components. Stanje zaslonov hranijo `ViewModel` in `LiveData` (AndroidX Lifecycle). Repozitoriji (`UserRepository`, `ProductRepository`, `DiaryRepository`, `ShopRepository`, `OrderRepository`, `SubscriptionRepository`) skrivajo Firestore in Firebase Authentication, tako da ViewModel ne uporablja Firebase razredov neposredno, kar omogoča JUnit teste z lažnimi repozitoriji. Branje črtne kode (CameraX in ML Kit) je omejeno na plast uporabniškega vmesnika zaslona »Skener«. Graf napredka riše knjižnica MPAndroidChart.
+Koda je razdeljena po Googlovem priporočilu: uporabniški vmesnik, ViewModel, repozitorij, viri podatkov. Zasloni so Fragmenti v eni Activity z AndroidX Navigation, postavitve so v XML z ViewBinding in komponentami Material Components. Stanje zaslonov hranijo `ViewModel` in `LiveData` (AndroidX Lifecycle). Repozitoriji (`UserRepository`, `ProductRepository`, `DiaryRepository`, `ShopRepository`, `OrderRepository`, `SubscriptionRepository`) skrivajo Firestore in Firebase Authentication, tako da ViewModel ne uporablja Firebase razredov neposredno, kar omogoča JUnit teste z lažnimi repozitoriji. Branje črtne kode (CameraX in ML Kit) je omejeno na plast uporabniškega vmesnika zaslona »Skener«. Graf napredka riše lasten pogled `CalorieChartView` (Canvas), brez zunanje knjižnice.
 
 ```mermaid
 flowchart LR
@@ -1092,14 +1092,14 @@ Izračun uporablja Mifflin–St Jeorjevo enačbo za bazalno presnovo.
 | US-03 | Must | Skener, Nov izdelek, Dodaj zaužito | ročni test na fizični napravi, JUnit za validacijo | implementirano |
 | US-04 | Should | Skener | ročni test (zavrnitev dovoljenja), JUnit za kontrolno številko | implementirano |
 | US-05 | Must | Domov, Dodaj zaužito | avtomatski test JUnit za izračun vnosa, ročni test | implementirano |
-| US-06 | Should | Zgodovina | ročni test z računoma brezplačna in premium | ni implementirano |
+| US-06 | Should | Zgodovina | JUnit za seštevanje po dnevih, ročni test z računoma brezplačna in premium | implementirano |
 | US-07 | Must | Seznam | ročni test po scenarijih | implementirano |
 | US-08 | Must | Seznam, Naročilo | JUnit za algoritem 8.6, ročni test z dvema računoma | implementirano |
 | US-09 | Must | Trgovec: Ponudba | ročni test po scenarijih | implementirano |
 | US-10 | Must | Trgovec: Naročila | ročni test z dvema računoma, demonstracija na zagovoru | implementirano |
-| US-11 | Should | Moja naročila | ročni test z dvema napravama (čas posodobitve do 5 s) | delno implementirano (seznam brez preklica in brez sprotnega osveževanja) |
-| US-12 | Should | Naročnina, Zgodovina | ročni test s karticama 4242 in 4000 | ni implementirano |
-| US-13 | Should | Profil | ročni test in pregled zbirk v konzoli Firebase | ni implementirano |
+| US-11 | Should | Moja naročila | ročni test z dvema napravama (čas posodobitve do 5 s) | implementirano |
+| US-12 | Should | Naročnina, Zgodovina | JUnit za simulirano plačilo in potek, ročni test s karticama 4242 in 4000 | implementirano |
+| US-13 | Should | Profil | ročni test in pregled zbirk v konzoli Firebase | implementirano |
 | US-14 | Could | (brez zaslona) | ročni test po namestitvi razširitve | ni implementirano |
 
 ---
@@ -1110,3 +1110,4 @@ Izračun uporablja Mifflin–St Jeorjevo enačbo za bazalno presnovo.
 |---|---|---|
 | 0.1 | 2026-12-12 | Prva različica |
 | 0.2 | 2026-12-14 | Stanje implementacije po zgodbah (razdelek 9), opomba o neimplementiranih zgodbah in zaslonih |
+| 0.3 | 2026-12-16 | Implementirane US-06, US-11 (preklic, sprotno osveževanje), US-12 in US-13; stanje po zgodbah posodobljeno |
